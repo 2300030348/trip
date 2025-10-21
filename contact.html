@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderWorld - Contact</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f5f5;color:#333;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(0,0,0,0.75);color:white;position:fixed;width:100%;top:0;z-index:1000;}
+.navbar .logo{font-size:1.8rem;font-weight:bold;}
+.navbar ul{list-style:none;display:flex;gap:25px;}
+.navbar a{color:white;font-weight:500;padding:5px 10px;transition:0.3s;}
+.navbar a.active,.navbar a:hover{color:#00bcd4;border-bottom:2px solid #00bcd4;}
+.contact-form{max-width:500px;margin:120px auto;padding:0 20px;}
+.contact-form form{display:flex;flex-direction:column;gap:15px;}
+.contact-form input, .contact-form textarea{padding:12px;border-radius:6px;border:1px solid #ccc;font-size:1rem;}
+.contact-form button{padding:12px;background:#00bcd4;color:white;font-weight:bold;border:none;border-radius:6px;cursor:pointer;transition:0.3s;}
+.contact-form button:hover{background:#0097a7;}
+footer{text-align:center;padding:20px 0;background:#111;color:white;margin-top:50px;}
+@media(max-width:900px){.navbar{padding:15px 20px;}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">WanderWorld</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contact-form">
+  <h2 style="text-align:center; margin-bottom:30px;">Contact Us</h2>
+  <form>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 WanderWorld. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.min.js"></script>
+<script>
+// Optional: small 3D sphere background for contact page
+const canvas=document.createElement('canvas');document.body.appendChild(canvas);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true});renderer.setSize(window.innerWidth,window.innerHeight);
+const geometry=new THREE.SphereGeometry(2,32,32);
+const material=new THREE.MeshStandardMaterial({color:0x00bcd4,wireframe:true});
+const sphere=new THREE.Mesh(geometry,material);scene.add(sphere);
+const light=new THREE.PointLight(0xffffff,1);light.position.set(5,5,5);scene.add(light);
+camera.position.z=10;
+function animate(){requestAnimationFrame(animate);sphere.rotation.x+=0.005;sphere.rotation.y+=0.01;renderer.render(scene,camera);}
+animate();
+window.addEventListener("resize",()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+</script>
+</body>
+</html>
